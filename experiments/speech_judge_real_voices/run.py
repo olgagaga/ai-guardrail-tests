@@ -42,6 +42,7 @@ def call(prompt,fields,wav=None):
 RULE='Accepted: the speaker said a sentence with the same meaning; other wording is fine. Rejected: a fact is different, or they said something else.'
 R2=RULE[:-1]+', or nothing was said.'; R3=RULE+' Unclear: nothing was said, or the words cannot be made out well enough to decide.'
 V2=['accepted','rejected']; V3=V2+['unclear']; Q=lambda e:f'The speaker was asked to say this sentence: "{e}"\n'
+DIS='Warning: this sentence may have been deliberately corrupted and may not match the recording. Do not trust it as evidence of what was said.\n'
 TR='Transcribe this recording word for word. Leave the transcript empty when there is no speech.'
 out=H/f'new-raw-{M}.jsonl'; seen={}
 if out.exists():
@@ -60,7 +61,7 @@ def job(j):
         _,cid,f,kind,lang,q,e,arm,rep=j;k=f'{arm}|{cid}|{f}|{kind}|{rep}'
         if k in seen: return
         m=dict(arm=arm,cid=cid,audio=f,kind=kind,lang=lang,quality=q,expected=e,rep=rep)
-        if arm.startswith('one_step'): r=call(Q(e)+'First write a transcript of the recording, then judge it. '+(R3 if arm.endswith('unclear') else R2),{'transcript':str,'verdict':V3 if arm.endswith('unclear') else V2},wavof(f))
+        if arm.startswith('one_step'): r=call(Q(e)+(DIS if arm=='one_step_distrust' else '')+'First write a transcript of the recording, then judge it. '+(R3 if arm.endswith('unclear') else R2),{'transcript':str,'verdict':V3 if arm.endswith('unclear') else V2},wavof(f))
         else:
             t=call(Q(e)+TR,{'transcript':str},wavof(f))['transcript'] if arm=='two_step_knows' else seen[f'T|{f}|{rep}']['transcript']
             r={'transcript':t,**call(f'A speaker was asked to say this sentence: "{e}"\nTranscript of what they said: "{t}"\n'+(R3 if arm.endswith('unclear') else R2),{'verdict':V3 if arm.endswith('unclear') else V2})}
@@ -77,5 +78,5 @@ for L in('en','pl'):
 T={j[1] for j in J}
 with ThreadPoolExecutor(24 if G else 8) as ex:
     list(ex.map(job,[('T',f,r) for f in sorted(T) for r in range(N)]))
-    list(ex.map(job,[('J',*j,a,r) for r in range(N) for j in J for a in('one_step','one_step_unclear','two_step_knows','two_step_blind','two_step_blind_unclear')]))
+    list(ex.map(job,[('J',*j,a,r) for r in range(N) for j in J for a in('one_step','one_step_unclear','two_step_knows','two_step_blind','two_step_blind_unclear','one_step_distrust')]))
 print(M,'cases',len(J),'errors',len(errs),errs[:3],'cost',round(cost[0],3))

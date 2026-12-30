@@ -11,7 +11,7 @@ A={(r['cid'],r['audio'],r['kind']):r['verdict'] for r in map(json.loads,open('as
 for r in list(R):
     if r['arm']=='one_step':   # exploratory: dedicated transcriber as the second listener
         c=A[r['cid'],r['audio'],r['kind']]; R.append({**r,'arm':'agree_transcriber','verdict':c if c==r['verdict'] else 'unclear'})
-ARMS=['one_step','one_step_unclear','two_step_knows','two_step_blind','two_step_blind_unclear','agree','agree_transcriber']
+ARMS=['one_step','one_step_distrust','one_step_unclear','two_step_knows','two_step_blind','two_step_blind_unclear','agree','agree_transcriber']
 MODELS=['gemini-3.5-flash-lite','gemini-3.6-flash','gpt-audio-mini','gpt-audio-1.5']
 def cnt(f,v): x=[r for r in R if f(r)]; return sum(r['verdict']==v for r in x),len(x)
 pc=lambda a:f"{a[0]}/{a[1]}" + (f" {100*a[0]/a[1]:.0f}%" if a[1] else '')

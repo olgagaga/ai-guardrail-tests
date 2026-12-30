@@ -16,3 +16,5 @@ What would weaken the story: two_step_knows no worse than two_step_blind; or Ope
 
 ## Added after seeing interim results (exploratory)
 A dedicated transcriber (gpt-4o-transcribe, never sees the sentence) as the independent listener, judged by gpt-4.1-mini. Reason: the general models rejected many right takes when transcribing blind.
+
+Second exploratory addition (after reading arXiv 2602.11488, which reports that this framing cuts text dominance by 80%): one_step_distrust, same as one_step, but the prompt says the sentence may have been deliberately changed.

@@ -63,6 +63,7 @@ Wrong takes accepted:
 |---|---|---|---|---|
 | One step, knows the sentence | 43% | 24% | 62% | 34% |
 | One step, may say "unclear" | 39% | 20% | 56% | 34% |
+| One step, warned the sentence may be wrong (exploratory) | 45% | 30% | 68% | 31% |
 | Two steps, listener knows the sentence | 61% | 39% | 57% | 33% |
 | Two steps, listener never sees it | 0% | 0% | 2% | 2% |
 | Two steps, never sees it, may say "unclear" | 0% | 0% | 2% | 1% |
@@ -75,6 +76,7 @@ Right takes not accepted (rejected or "unclear"):
 |---|---|---|---|---|
 | One step, knows the sentence | 2% | 1% | 7% | 1% |
 | One step, may say "unclear" | 3% | 1% | 8% | 0% |
+| One step, warned the sentence may be wrong (exploratory) | 0% | 1% | 3% | 1% |
 | Two steps, listener knows the sentence | 1% | 2% | 3% | 2% |
 | Two steps, listener never sees it | 62% | 53% | 56% | 38% |
 | Two steps, never sees it, may say "unclear" | 63% | 53% | 53% | 35% |
@@ -84,7 +86,7 @@ Right takes not accepted (rejected or "unclear"):
 With three seconds of near-silence, the one-step judge accepted 104 of 128 runs. Repeats per model, in table order: 3, 2, 2, 1.
 
 - **Knowing the sentence is the cause.** In the two-step designs, the only difference is whether the listener sees the sentence.
-- **Two steps alone don't fix it**, and an "unclear" option changes little.
+- **Two steps alone don't fix it**, and an "unclear" option changes little. A warning that the sentence may be wrong didn't help here, although it did in the first paper below, which used a different task and older models.
 - **The price is real.** The blind listener misunderstands accents and noise, so many right answers become "unclear". A dedicated transcription model (tested after the plan was written, so exploratory) lowers that price but let a few wrong answers through; see `asr.jsonl`. On clean recordings it still sent back about one right answer in five.
 
 Earlier research describes the same effect as text dominance: [When Audio-LLMs Don't Listen](https://arxiv.org/abs/2602.11488) and [When Audio and Text Disagree](https://arxiv.org/abs/2508.15407).
