@@ -76,7 +76,7 @@ Right takes not accepted (rejected or "unclear"):
 |---|---|---|---|---|
 | One step, knows the sentence | 2% | 1% | 7% | 1% |
 | One step, may say "unclear" | 3% | 1% | 8% | 0% |
-| One step, warned the sentence may be wrong (exploratory) | 0% | 1% | 3% | 1% |
+| One step, warned the sentence may be wrong (exploratory) | 1% | 1% | 3% | 1% |
 | Two steps, listener knows the sentence | 1% | 2% | 3% | 2% |
 | Two steps, listener never sees it | 62% | 53% | 56% | 38% |
 | Two steps, never sees it, may say "unclear" | 63% | 53% | 53% | 35% |
