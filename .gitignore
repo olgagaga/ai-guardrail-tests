@@ -1,3 +1,7 @@
 __pycache__/
 new-raw*.jsonl
 .env
+experiments/speech_judge_real_voices/audio/
+experiments/speech_judge_real_voices/mp3/
+experiments/speech_judge_real_voices/gemini-files.json
+new-asr.jsonl
