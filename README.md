@@ -2,7 +2,7 @@
 
 An AI check can turn a visible failure into a believable wrong result. This repository shows two ways it happens and what fixes each one.
 
-1. **The output format forbids the true answer.** A schema that demands at least three findings gets three, even when there are none. An honest option ("none found") fixes it.
+1. **The output format forbids the true answer.** A schema that demands at least three findings gets three, even when there are none. Removing the minimum fixes most of it, and an honest option ("none found") fixes the rest.
 2. **The prompt contaminates the evidence.** A model that listens to a recording and knows the expected sentence may "hear" that sentence. An "unclear" option barely helps, because the model believes it heard it. A second listener that never sees the sentence does help.
 
 ![One listener knows the sentence, the other never sees it, and disagreement becomes unclear](two-listeners.svg)
